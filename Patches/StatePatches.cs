@@ -47,10 +47,10 @@ namespace RiftArchipelago.Patches{
         }
     }
 
-    [HarmonyPatch(typeof(StageController<TimelineMapPlayer>), "Awake")]
+    [HarmonyPatch(typeof(StageController<BeatmapPlayer>), "Awake")]
     public static class BBStatePatch {
         [HarmonyPrefix]
-        public static void PreFix(StageController<TimelineMapPlayer> __instance) {
+        public static void PreFix(StageController<BeatmapPlayer> __instance) {
             RiftAP.state = APState.InGame;
         }
     }
