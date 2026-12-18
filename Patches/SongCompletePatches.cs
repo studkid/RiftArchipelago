@@ -189,7 +189,7 @@ namespace RiftArchipelago.Patches {
             long[] locsToCheck = [locId, locId + 1];
 
             if (locId != -1) {
-                RiftAP.apClient.unplayedSongs.Remove(stageDisplayName);
+                RiftAP.apClient.unplayedSongs.Remove(isRemixMode ? stageDisplayName + " (Remix)" : stageDisplayName);
                 RiftAP.apClient.session.Locations.CompleteLocationChecksAsync(locsToCheck);
                 foreach(long id in locsToCheck) {
                     RiftAP.scoutQueue.Enqueue(id);
