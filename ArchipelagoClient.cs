@@ -147,12 +147,17 @@ public class ArchipelagoClient : MonoBehaviour {
     private void CheckGoalRequirements() {
         Log.Info("Checking Goal Song Requirements...");
 
-        if(diamondCount < slotData.diamondGoal) {
+        bool diamondGoalCheck = diamondCount < slotData.diamondGoal;
+        Log.Info(slotData.goalCondition == 1 ? "Diamond Goal Disabled" : $"Diamonds: {diamondCount} < {slotData.diamondGoal} == {diamondGoalCheck}");
+        if(diamondGoalCheck || slotData.goalCondition == 1) {
             return;
         }
         Log.Info("Diamond Goal Reached!");
 
-        if(GetSongsCleared() < slotData.songClearCount) {
+        int songsCleared = GetSongsCleared();
+        bool songsGoalCheck = songsCleared < slotData.songClearCount;
+        Log.Info(slotData.goalCondition == 0 ? "Song Clears Goal Disabled" : $"Songs Cleared: {songsCleared} < {slotData.songClearCount} == {songsGoalCheck}");
+        if(songsGoalCheck || slotData.goalCondition == 0) {
             return;
         }
         Log.Info("Song Clears Reached!");
