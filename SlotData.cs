@@ -29,6 +29,10 @@ namespace RiftArchipelago {
                     diamondGoal = 0;
                 }
             }
+            else {
+                Log.Error("Failed to get diamondGoal from Slot Data.  Something went very wrong");
+                diamondGoal = 0;
+            }
             if(slotData.TryGetValue("songClearCount", out var song_clear_count)) {
                 try {
                     songClearCount = ParseInt(song_clear_count);
@@ -37,6 +41,10 @@ namespace RiftArchipelago {
                     Log.Error("Failed to get songClearCount from Slot Data.  Something went very wrong.");
                     songClearCount = 0;
                 }
+            }
+            else {
+                Log.Error("Failed to get songClearCount from Slot Data.  Likely a legacy seed, defaulting to 0.");
+                songClearCount = 0;
             }
             if(slotData.TryGetValue("goalCondition", out var goal_condition)) {
                 try {
@@ -48,6 +56,7 @@ namespace RiftArchipelago {
                 }
             }
             else { // Backwards Compat
+            Log.Error("Failed to get goalCondition from Slot Data.  Likely a legacy seed, defaulting to 0.");
                 goalCondition = 0;
             }
             if(slotData.TryGetValue("victoryLocation", out var victory)) {
@@ -59,6 +68,10 @@ namespace RiftArchipelago {
                     goalSong = "Goal Song Invalid";
                 }
             }
+            else {
+                Log.Error("Failed to get victoryLocation from Slot Data.  Something went very wrong");
+                goalSong = "Goal Song Invalid";
+            }
             if(slotData.TryGetValue("victoryType", out var victory_type)) {
                 try {
                     goalType = (string) victory_type;
@@ -67,6 +80,10 @@ namespace RiftArchipelago {
                     Log.Error("Failed to get victoryType from Slot Data.  Something went very wrong");
                     goalType = "Rift";
                 }
+            }
+            else {
+                Log.Error("Failed to get victoryLocation from Slot Data.  Likely a legacy seed, defaulting to 'Rift'.");
+                goalSong = "Rift";
             }
             if(slotData.TryGetValue("startingHealth", out var starting_health)) {
                 try {
@@ -77,6 +94,10 @@ namespace RiftArchipelago {
                     startingHealth = 10;
                 }
             }
+            else {
+                Log.Error("Failed to get startingHealth from Slot Data.  Likely a legacy seed, defaulting to 10.");
+                startingHealth = 10;
+            }
             if(slotData.TryGetValue("remixes", out var remixes)) {
                 try {
                 remix = Convert.ToBoolean(remixes);
@@ -85,6 +106,10 @@ namespace RiftArchipelago {
                     Log.Error("Failed to get remixes from Slot Data.  Something went very wrong");
                     remix = false;
                 }
+            }
+            else {
+                Log.Error("Failed to get remixes from Slot Data.  Likely a legacy seed, defaulting to false.");
+                remix = false;
             }
             if(slotData.TryGetValue("minigameMode", out var mg_mode)) {
                 try {
@@ -95,6 +120,10 @@ namespace RiftArchipelago {
                     mgMode = 0;
                 }
             }
+            else {
+                Log.Error("Failed to get minigameMode from Slot Data.  Likely a legacy seed, defaulting to 0.");
+                mgMode = 0;
+            }
             if(slotData.TryGetValue("bossMode", out var boss_mode)) {
                 try{
                     bbMode = ParseInt(boss_mode);
@@ -103,6 +132,10 @@ namespace RiftArchipelago {
                     Log.Error("Failed to get bossMode from Slot Data.  Something went very wrong");
                     bbMode = 0;
                 }
+            }
+            else {
+                Log.Error("Failed to get bossMode from Slot Data.  Likely a legacy seed, defaulting to 0.");
+                bbMode = 0;
             }
             if (slotData.TryGetValue("gradeNeeded", out var grade_needed)) {
                 try{
@@ -113,6 +146,10 @@ namespace RiftArchipelago {
                     gradeNeeded = Grade.Any;
                 }
             }
+            else {
+                Log.Error("Failed to get gradeNeeded from Slot Data.  Likely a legacy seed, defaulting to Any.");
+                gradeNeeded = Grade.Any;
+            }
             if (slotData.TryGetValue("fullComboNeeded", out var fc_needed)) {
                 try {
                     fullComboNeeded = Convert.ToBoolean(fc_needed);
@@ -121,6 +158,10 @@ namespace RiftArchipelago {
                     Log.Error("Failed to get fullComboNeeded from Slot Data.  Something went very wrong");
                     fullComboNeeded = false;
                 }
+            }
+            else {
+                Log.Error("Failed to get fullComboNeeded from Slot Data.  Likely a legacy seed, defaulting to false.");
+                fullComboNeeded = false;
             }
             if (slotData.TryGetValue("worldVersion", out var world_version)) {
                 try {
