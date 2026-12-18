@@ -19,6 +19,7 @@ public enum APState {
     InGame,
     SongMenu,
     CustomMenu,
+    RemixMenu,
 }
 
 [BepInPlugin(MyPluginInfo.PLUGIN_GUID, MyPluginInfo.PLUGIN_NAME, MyPluginInfo.PLUGIN_VERSION)]

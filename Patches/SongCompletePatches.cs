@@ -167,6 +167,7 @@ namespace RiftArchipelago.Patches {
 
         public static void AP_RRLocationSend(string stageDisplayName, string levelId, Difficulty difficulty, bool isRemixMode) {
             long locId;
+            string songName = "";
 
             if (!RiftAP.apClient.slotData.remix || !isRemixMode) {
                 if (stageDisplayName == RiftAP.apClient.slotData.goalSong)
@@ -174,14 +175,16 @@ namespace RiftArchipelago.Patches {
                     RiftAP.apClient.GoalGame();
                 }
 
-                locId = RiftAP.apClient.session.Locations.GetLocationIdFromName("Rift of the Necrodancer", stageDisplayName + "-0");
+                songName = stageDisplayName;
+                locId = RiftAP.apClient.session.Locations.GetLocationIdFromName("Rift of the Necrodancer", songName + "-0");
             }
             else {
                 if (stageDisplayName + " (Remix)" == RiftAP.apClient.slotData.goalSong) {
                     RiftAP.apClient.GoalGame();
                 }
 
-                locId = RiftAP.apClient.session.Locations.GetLocationIdFromName("Rift of the Necrodancer", stageDisplayName + " (Remix)-0");
+                songName = stageDisplayName + " (Remix)";
+                locId = RiftAP.apClient.session.Locations.GetLocationIdFromName("Rift of the Necrodancer", songName + "-0");
             }
 
 
@@ -189,7 +192,7 @@ namespace RiftArchipelago.Patches {
             long[] locsToCheck = [locId, locId + 1];
 
             if (locId != -1) {
-                RiftAP.apClient.unplayedSongs.Remove(isRemixMode ? stageDisplayName + " (Remix)" : stageDisplayName);
+                RiftAP.apClient.unplayedSongs.Remove(songName);
                 RiftAP.apClient.session.Locations.CompleteLocationChecksAsync(locsToCheck);
                 foreach(long id in locsToCheck) {
                     RiftAP.scoutQueue.Enqueue(id);

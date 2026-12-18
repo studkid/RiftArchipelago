@@ -17,9 +17,28 @@ namespace RiftArchipelago.Patches{
 
     [HarmonyPatch(typeof(TrackSelectionSceneController), "Awake")]
     public static class TrackStatePatch {
+        [HarmonyPostfix]
+        public static void PostFix(TrackSelectionSceneController __instance) {
+            if(__instance.IsRemixMode) {
+                RiftAP.state = APState.RemixMenu;
+            }
+            RiftAP.state = APState.SongMenu;
+        }
+    }
+
+    [HarmonyPatch(typeof(TrackSelectionSceneController), "AnimateRemixModeOff")]
+    public static class RemixOffStatePatch {
         [HarmonyPrefix]
         public static void PreFix() {
             RiftAP.state = APState.SongMenu;
+        }
+    }
+
+    [HarmonyPatch(typeof(TrackSelectionSceneController), "AnimateRemixModeOn")]
+    public static class RemixOnStatePatch {
+        [HarmonyPrefix]
+        public static void PreFix() {
+            RiftAP.state = APState.RemixMenu;
         }
     }
 
@@ -50,7 +69,7 @@ namespace RiftArchipelago.Patches{
     [HarmonyPatch(typeof(StageController<BeatmapPlayer>), "Awake")]
     public static class BBStatePatch {
         [HarmonyPrefix]
-        public static void PreFix(StageController<BeatmapPlayer> __instance) {
+        public static void PreFix() {
             RiftAP.state = APState.InGame;
         }
     }

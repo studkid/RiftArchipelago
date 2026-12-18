@@ -148,7 +148,7 @@ public class ArchipelagoClient : MonoBehaviour {
         Log.Info("Checking Goal Song Requirements...");
 
         bool diamondGoalCheck = diamondCount < slotData.diamondGoal;
-        Log.Info(slotData.goalCondition == 1 ? "Diamond Goal Disabled" : $"Diamonds: {diamondCount} < {slotData.diamondGoal} == {diamondGoalCheck}");
+        Log.Info(slotData.goalCondition == 1 ? "Diamond Goal Disabled" : $"Diamonds: {diamondCount} > {slotData.diamondGoal} == {!diamondGoalCheck}");
         if(diamondGoalCheck || slotData.goalCondition == 1) {
             return;
         }
@@ -156,7 +156,7 @@ public class ArchipelagoClient : MonoBehaviour {
 
         int songsCleared = GetSongsCleared();
         bool songsGoalCheck = songsCleared < slotData.songClearCount;
-        Log.Info(slotData.goalCondition == 0 ? "Song Clears Goal Disabled" : $"Songs Cleared: {songsCleared} < {slotData.songClearCount} == {songsGoalCheck}");
+        Log.Info(slotData.goalCondition == 0 ? "Song Clears Goal Disabled" : $"Songs Cleared: {songsCleared} > {slotData.songClearCount} == {!songsGoalCheck}");
         if(songsGoalCheck || slotData.goalCondition == 0) {
             return;
         }

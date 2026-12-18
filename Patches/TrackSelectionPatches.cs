@@ -6,6 +6,7 @@ using System.Linq;
 using RiftOfTheNecroManager;
 
 namespace RiftArchipelago.Patches{
+
     [HarmonyPatch(typeof(TrackSelectionSceneController), "Update")]
     public static class UpdateDiamondText {
         [HarmonyPostfix]
@@ -22,14 +23,14 @@ namespace RiftArchipelago.Patches{
             if(!RiftAP.apClient.isAuthenticated) return;
             
             if(filterOption == TrackFilterOption.UnplayedSongs) {
-                Log.Info("Sorting!");
+                Log.Info($"Sorting! Current state {RiftAP.state}");
                 __result = metadataToFilter.Where(delegate (ITrackMetadata d) {
                     if(d.Category == TrackCategory.UgcLocal || d.Category == TrackCategory.UgcRemote) {
                         return RiftAP.apClient.unplayedSongs.Contains($"{d.TrackName} [{d.LevelId}]");
                     }
 
                     if(d.Category != TrackCategory.Tutorial) {
-                        return RiftAP.apClient.unplayedSongs.Contains(d.TrackName) && RiftAP.apClient.itemHandler.IsUnlocked(d.TrackName);
+                        return RiftAP.apClient.unplayedSongs.Contains(RiftAP.state == APState.RemixMenu && RiftAP.apClient.slotData.remix ? $"{d.TrackName} (Remix)" : d.TrackName) && RiftAP.apClient.itemHandler.IsUnlocked(d.TrackName);
                     }
                     return false;
                 }).ToArray();
