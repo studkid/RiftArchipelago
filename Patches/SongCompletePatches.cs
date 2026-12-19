@@ -120,7 +120,9 @@ namespace RiftArchipelago.Patches {
                             string songName = $"{Regex.Replace(stageDisplayName, "</?\\w+.*?>", string.Empty)} [{levelId}]";
                             AP_RRLocationSend(songName.Replace("\'", ""), levelId, _stageScenePayload.GetLevelDifficulty(), _isRemixMode);
                         }
-                        AP_RRLocationSend(stageDisplayName, levelId, _stageScenePayload.GetLevelDifficulty(), _isRemixMode);
+                        else {
+                            AP_RRLocationSend(stageDisplayName, levelId, _stageScenePayload.GetLevelDifficulty(), _isRemixMode);
+                        }
                     }
                     else {
                         Log.Info("Archipelago location verification failed. Not sending check.");
