@@ -6,6 +6,7 @@ using Shared.PlayerData;
 using Shared;
 using RiftArchipelago.Helpers;
 using RiftOfTheNecroManager;
+using System.Text.RegularExpressions;
 
 namespace RiftArchipelago.Patches{
     [HarmonyPatch(typeof(TrackSelectionSceneController), "GetTrackMetadataFromDatabase")]
@@ -87,7 +88,7 @@ namespace RiftArchipelago.Patches{
             List<ITrackMetadata> refTrackList = new List<ITrackMetadata>(____customTrackMetadatas);
 
             foreach(LocalTrackMetadata song in refTrackList) {
-                string songName = $"{song.TrackName} [{song.LevelId}]"; 
+                string songName = $"{Regex.Replace(song.TrackName, "</?\\w+.*?>", string.Empty)} [{song.LevelId}]"; 
 
                 if(!RiftAP.apClient.itemHandler.customUnlocked.Contains(songName.Replace("\'", ""))) {
                     ____customTrackMetadatas.Remove(song);
