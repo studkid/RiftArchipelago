@@ -4,6 +4,7 @@ using TMPro;
 using Shared.TrackData;
 using System.Linq;
 using RiftOfTheNecroManager;
+using System.Text.RegularExpressions;
 
 namespace RiftArchipelago.Patches{
 
@@ -26,7 +27,7 @@ namespace RiftArchipelago.Patches{
                 Log.Info($"Sorting! Current state {RiftAP.state}");
                 __result = metadataToFilter.Where(delegate (ITrackMetadata d) {
                     if(d.Category == TrackCategory.UgcLocal || d.Category == TrackCategory.UgcRemote) {
-                        return RiftAP.apClient.unplayedSongs.Contains($"{d.TrackName} [{d.LevelId}]");
+                        return RiftAP.apClient.unplayedSongs.Contains($"{Regex.Replace(d.TrackName, "</?\\w+.*?>", string.Empty)} [{d.LevelId}]");
                     }
 
                     if(d.Category != TrackCategory.Tutorial) {
