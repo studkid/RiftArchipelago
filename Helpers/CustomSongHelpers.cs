@@ -83,7 +83,6 @@ namespace RiftArchipelago.Helpers {
 
     public class customSongData {
         public string code;
-        public string song_id;
         public string DLC;
         public float? diff_easy;
         public float? diff_medium;

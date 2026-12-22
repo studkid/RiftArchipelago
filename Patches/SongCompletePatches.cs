@@ -111,11 +111,11 @@ namespace RiftArchipelago.Patches {
                 string levelId = _stageScenePayload.GetLevelId();
                 string stageDisplayName = _stageContextInfo.StageDisplayName;
                 bool wasFullCombo = _stageInputRecord.TotalMisses == 0 && _stageInputRecord.TotalErrants == 0;
-                bool isPlayingCustomTrack = !string.IsNullOrWhiteSpace(____customTrackAudioFilePath);
+                bool isPlayingCustomTrack = levelId.Contains("ws") || levelId.Contains("UGC");
 
                 try {
                     if (VerifyCompletionRequirements(stageDisplayName, levelId, _stageScenePayload.GetLevelDifficulty(), SlotData.MapObjectToGrade(letter), wasFullCombo, _wereCheatsUsed)) {
-                        Log.Info("Archipelago location verification validated");
+                        Log.Info($"Archipelago location verification validated: {isPlayingCustomTrack}");
                         if(isPlayingCustomTrack) {
                             string songName = $"{Regex.Replace(stageDisplayName, "</?\\w+.*?>", string.Empty)} [{levelId}]";
                             AP_RRLocationSend(songName.Replace("\'", ""), levelId, _stageScenePayload.GetLevelDifficulty(), _isRemixMode);

@@ -23,9 +23,7 @@ public enum APState {
 }
 
 [BepInPlugin(MyPluginInfo.PLUGIN_GUID, MyPluginInfo.PLUGIN_NAME, MyPluginInfo.PLUGIN_VERSION)]
-[NecroManagerInfo(menuNameOverride: MENU_NAME, isBeta: false)]
 public class RiftAP : RiftPlugin {
-    public const string MENU_NAME = "Rift Archipelago";
     public static ArchipelagoClient apClient;
     public static ArchipelagoUI apUI;
     public static Dictionary<string, SongDatabaseData> songDatabaseDict;
